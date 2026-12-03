@@ -1,0 +1,312 @@
+/* ========================================
+   TAILWIND CSS
+======================================== */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ========================================
+   GLOBAL DESIGN SYSTEM
+======================================== */
+
+@theme inline {
+  --font-display-custom: var(--font-display-custom);
+  --font-body-custom: var(--font-body-custom);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-climate-crisis);
+  --font-script: var(--font-imperial-script);
+  --font-heading: var(--font-manrope);
+
+  /* Brand palette */
+  --foreground: #F7F4D5;
+  --primary: #F7F4D5;
+  --accent: #B8A85D;
+  --muted-foreground: #F7F4D5;
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --text-hero: clamp(3.5rem, 8vw, 8rem);
+  --text-display: clamp(2.5rem, 5vw, 5rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-tight: -0.04em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  --spacing-section: clamp(5rem, 10vw, 10rem);
+  --spacing-section-sm: clamp(3rem, 6vw, 6rem);
+  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+
+  --spacing-content: 1.5rem;
+  --spacing-content-lg: 3rem;
+
+  --container-content: 80rem;
+  --container-wide: 90rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.5rem;
+  --radius-full: 9999px;
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-soft: 0 4px 20px rgb(0 0 0 / 12%);
+  --shadow-elevated: 0 12px 40px rgb(0 0 0 / 20%);
+  --shadow-glass: 0 8px 32px rgb(0 0 0 / 18%);
+
+  --border-width-thin: 1px;
+  --border-width-medium: 1.5px;
+
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* shadcn mappings */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+/* ========================================
+   COLOUR SYSTEM
+   MIDNIGHT × PLUM × SILVER
+======================================== */
+
+:root {
+  color-scheme: dark;
+
+  --background: #0A3323;
+  --foreground: #F7F4D5;
+
+  /* Surfaces */
+  --card: #19101B;
+  --card-foreground: #FFFFFF;
+
+  --popover: #19101B;
+  --popover-foreground: #FFFFFF;
+
+  /* Brand */
+  --primary: #F7F4D5;
+  --primary-foreground: #0A3323;
+
+
+  --secondary: #105666;
+  --secondary-foreground: #F7F4D5;
+
+  --accent: #839958;
+  --accent-foreground: #1C393F;
+
+  --muted: #1C393F;
+  --muted-foreground: #F7F4D5;
+
+  --destructive: #EF4444;
+
+  /* Borders and inputs */
+  --border: rgba(228, 228, 236, 0.13);
+  --input: rgba(228, 228, 236, 0.16);
+  --ring: #E4E4EC;
+
+  /* Charts */
+  --chart-1: #FFFFFF;
+  --chart-2: #E4E4EC;
+  --chart-3: #642444;
+  --chart-4: #44142C;
+  --chart-5: #0C0C14;
+
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: #120D17;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #E4E4EC;
+  --sidebar-primary-foreground: #0C0C14;
+  --sidebar-accent: #44142C;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(228, 228, 236, 0.13);
+  --sidebar-ring: #E4E4EC;
+}
+
+/* ========================================
+   BASE STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #0C0C14;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 20%,
+      rgba(131, 153, 88, 0.22),
+      transparent 45%),
+    radial-gradient(ellipse at 85% 35%,
+      rgba(16, 86, 102, 0.3),
+      transparent 50%),
+    radial-gradient(ellipse at 50% 100%,
+      rgba(131, 153, 88, 0.12),
+      transparent 45%),
+    linear-gradient(135deg,
+      #0A3323 0%,
+      #105666 55%,
+      #0A3323 100%);
+
+  color: #F7F4D5;
+}
+
+/* Text selection */
+
+::selection {
+  background: #642444;
+  color: #FFFFFF;
+}
+
+/* Default typography colours */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #FFFFFF;
+}
+
+p {
+  color: #E4E4EC;
+}
+
+.text-highlight {
+  color: #FFFFFF;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ========================================
+   TAILWIND BASE LAYER
+======================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Global Swarm Cursor */
+
+.swarm-cursor-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .swarm-cursor-layer {
+    display: block;
+  }
+}
+
+.navbar-gooey {
+    max-width: none !important;
+}
+
+.navbar-gooey > div {
+    width: max-content;
+    max-width: none !important;
+}
+
+.navbar-gooey ul {
+    flex-wrap: nowrap !important;
+    width: max-content;
+}
+
+.navbar-gooey li {
+    flex-shrink: 0;
+}
