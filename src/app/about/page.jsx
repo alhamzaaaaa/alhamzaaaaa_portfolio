@@ -89,7 +89,7 @@ export default function AboutPage() {
                             imageWidth="100%"
                             imageHeight="100%"
                             rotateAmplitude={10}
-                            scaleOnHover={1.10}
+                            scaleOnHover={1.03}
                             glare={2.00}
                             shadow={0.25}
                             smoothness={4}
@@ -99,7 +99,7 @@ export default function AboutPage() {
                         >
                             <div className="relative flex h-full w-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.13] via-white/[0.055] to-white/[0.025] p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_12px_40px_rgba(0,0,0,0.15)] backdrop-blur-8xl sm:p-9">
                                 <span className="mb-7 block text-sm font-medium tracking-widest text-[#B8A85D]">
-                                    01 / ENGINEERING
+                                    ENGINEERING
                                 </span>
 
                                 <h3 className="mb-5 text-2xl font-semibold tracking-tight text-[#F7F4D5] sm:text-3xl">
@@ -121,7 +121,7 @@ export default function AboutPage() {
                             imageWidth="100%"
                             imageHeight="100%"
                             rotateAmplitude={10}
-                            scaleOnHover={1.10}
+                            scaleOnHover={1.03}
                             glare={2.00}
                             shadow={0.25}
                             smoothness={4}
@@ -131,7 +131,7 @@ export default function AboutPage() {
                         >
                             <div className="relative flex h-full w-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.13] via-white/[0.055] to-white/[0.025] p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_12px_40px_rgba(0,0,0,0.15)] backdrop-blur-8xl sm:p-9">
                                 <span className="mb-7 block text-sm font-medium tracking-widest text-[#B8A85D]">
-                                    02 / AUTOMATION
+                                    AUTOMATION
                                 </span>
 
                                 <h3 className="mb-5 text-2xl font-semibold tracking-tight text-[#F7F4D5] sm:text-3xl">
