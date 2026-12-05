@@ -270,7 +270,7 @@ const seeded = (seed) => {
 const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
 const wrap = (value, span) => ((value % span) + span) % span;
 const DEFAULT_PARTICLE_COLORS = ['#ffffff'];
-const Particles = ({ particleCount = 1500, particleSpread = 16.5, speed = 0.15, particleColors = ['#ffffff'], moveParticlesOnHover = true, particleHoverFactor = 0.6, alphaParticles = false, particleBaseSize = 100, sizeRandomness = 1.55, cameraDistance = 18, disableRotation = true, pixelRatio, shape = 'circle', glow = 0.5, twinkle = 0.3, depthOfField = 0, connections = false, connectionDistance = 110, hoverEffect = 'attract', hoverRadius = 85, clickBurst = true, drift = 'forward', driftSpeed = 0.6, variation = 6, intro = true, opacity = 1, lightMode = false, paused = false, className = '', style }) => {
+const Particles = ({ particleCount = 2500, particleSpread = 18.5, speed = 0.25, particleColors = ['#ffffff'], moveParticlesOnHover = true, particleHoverFactor = 0.6, alphaParticles = false, particleBaseSize = 100, sizeRandomness =2.55, cameraDistance = 14, disableRotation = true, pixelRatio, shape = 'circle', glow = 2.5, twinkle = 1.3, depthOfField = 0.15, connections = true, connectionDistance = 150, hoverEffect = 'parallax', hoverRadius = 85, clickBurst = true, drift = 'forward', driftSpeed = 0.6, variation = 6, intro = true, opacity = 1, lightMode = false, paused = false, className = '', style }) => {
     const containerRef = useRef(null);
     const canvasRef = useRef(null);
     const wakeRef = useRef(null);
