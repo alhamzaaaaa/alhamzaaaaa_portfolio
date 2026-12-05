@@ -19,11 +19,10 @@ export default function Hero() {
                         strapLength={typeof window !== "undefined" && window.innerWidth >= 1024 ? 0.65 : 0.65}
                         imageFit="cover"
                         cardColor="#ffffff"
-                        finish="glossy"
-                        cornerRadius={0.3}
+                        finish="metal"
+                        cornerRadius={0.7}
                         size={0.55}
                         anchor="center"
-                        strapImage="../../images/strap.jpg"
                         strapColor="#111111"
                         strapWidth={0.65}
                         metal="silver"
@@ -31,8 +30,8 @@ export default function Hero() {
                         damping={0.8}
                         elasticity={0}
                         breeze={1}
-                        interactive={true}
-                        intro={false}
+                        interactive={false}
+                        intro={true}
                         className="h-full w-full"
                     />
                 </div>

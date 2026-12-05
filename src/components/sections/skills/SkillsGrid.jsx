@@ -23,7 +23,7 @@ export default function SkillsGrid() {
           <div className="flex h-full w-full flex-col rounded-[20px] border border-white/10 bg-white/[0.045] p-7 backdrop-blur-xl">
             <div className="mb-7 flex items-center justify-between">
               <span className="text-xs tracking-[0.2em] text-white/40">
-                EXPERTISE / 0{index + 1}
+                0{index + 1}
               </span>
 
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.7)]" />
