@@ -5,9 +5,9 @@ export const skills = [
         description: "Core languages used to build modern applications.",
         skills: [
             { name: "JavaScript" },
-            { name: "TypeScript" },
             { name: "HTML" },
             { name: "CSS" },
+            { name: "TypeScript" },
         ],
     },
     {
@@ -63,7 +63,7 @@ export const skills = [
         description: "Development tools, testing frameworks, and infrastructure.",
         skills: [
             { name: "Docker" },
-            { name: "AWS" },
+            { name: "AWS Basics" },
             { name: "Git" },
             { name: "GitHub" },
             { name: "Jest" },
