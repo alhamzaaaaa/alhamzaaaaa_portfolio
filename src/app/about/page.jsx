@@ -149,27 +149,7 @@ export default function AboutPage() {
                     </div>
                 </div>
             </section>
-            {/* <section className="w-full">
-                <div className="mb-4 text-center">
-                    <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#B8A85D] sm:text-sm">
-                        WHAT I BRING
-                    </p>
-
-                    <div className="flex justify-center">
-                        <BlurText
-                            text="Not just writing code."
-                            trigger="view"
-                            animateBy="words"
-                            direction="top"
-                            delay={100}
-                            color="#F7F4D5"
-                            className="font-display text-xl leading-tight tracking-tight sm:text-4xl lg:text-6xl"
-                        />
-                    </div>
-
-                </div>
-
-            </section> */}
+      
 
         </PageContainer>
     );

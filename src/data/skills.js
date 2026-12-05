@@ -6,7 +6,6 @@ export const skills = [
         skills: [
             { name: "JavaScript" },
             { name: "TypeScript" },
-            { name: "Python" },
             { name: "HTML" },
             { name: "CSS" },
         ],
@@ -45,19 +44,6 @@ export const skills = [
             { name: "PostgreSQL" },
             { name: "Redis" },
             { name: "SQL" },
-        ],
-    },
-    {
-        id: "ai-engineering",
-        title: "AI Engineering",
-        description: "Building intelligent applications powered by modern AI systems.",
-        skills: [
-            { name: "LLMs" },
-            { name: "RAG" },
-            { name: "AI Agents" },
-            { name: "LangChain" },
-            { name: "LangGraph" },
-            { name: "MCP" },
         ],
     },
     {
