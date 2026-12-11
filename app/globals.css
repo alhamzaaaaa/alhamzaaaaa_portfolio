@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens. Components read only these variables, never raw hex. */
+:root, [data-theme="slate"] {
+  --bg: #161B26; --surface: #1F2633; --line: #2E3747;
+  --text: #E8ECF2; --muted: #95A0B3; --accent: #8FB4FF; --on-accent: #10151F;
+  --glass: rgb(31 38 51 / 0.62); color-scheme: dark;
+}
+[data-theme="porcelain"] {
+  --bg: #F3F5F7; --surface: #FFFFFF; --line: #DCE1E7;
+  --text: #18202C; --muted: #586274; --accent: #2F5BD3; --on-accent: #FFFFFF;
+  --glass: rgb(255 255 255 / 0.7); color-scheme: light;
+}
+[data-theme="verdigris"] {
+  --bg: #1C2B28; --surface: #243833; --line: #34504A;
+  --text: #EAF0EC; --muted: #A3B5AE; --accent: #D2AE63; --on-accent: #1C2B28;
+  --glass: rgb(36 56 51 / 0.62); color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-line: var(--line);
+  --color-text: var(--text); --color-muted: var(--muted); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), "Segoe UI", system-ui, sans-serif;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 22px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html { background: var(--bg); color: var(--text); scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; max-width: 68ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+html { transition: background-color 0.35s var(--ease-out-soft), color 0.35s var(--ease-out-soft); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
