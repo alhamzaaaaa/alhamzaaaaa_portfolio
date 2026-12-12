@@ -49,7 +49,7 @@ export function ContactForm() {
       <div aria-hidden className="absolute -left-[9999px]"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {siteKey && (<><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={mountCaptcha} /><div ref={captcha} /></>)}
       <p role="alert" className="min-h-6 text-danger">{status === "error" ? error : ""}</p>
-      <button type="submit" disabled={status === "sending" || (Boolean(siteKey) && !token)} className="rounded-full bg-accent px-7 py-3 font-medium text-on-accent transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60">
+      <button type="submit" disabled={status === "sending" || (Boolean(siteKey) && !token)} className="btn-glass-primary rounded-full px-7 py-3 font-medium text-on-accent transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60">
         {status === "sending" ? "Sending…" : siteKey && !token ? "Verifying…" : "Send message"}
       </button>
     </form>
