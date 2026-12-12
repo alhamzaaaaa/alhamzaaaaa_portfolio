@@ -37,10 +37,18 @@
 - `lib/contact-schema.ts`, `lib/rate-limit.ts` (Upstash, in-memory fallback), `lib/send-contact.ts`. `.env.example`, `.gitignore`.
 - Untested: nothing has been installed or built yet.
 
+## Done (stage 6)
+- SEO: sitemap.ts, robots.ts, opengraph-image.tsx, Person JSON-LD in layout. README written.
+- Fonts now bundled locally (`app/fonts/*.woff2` via next/font/local) so builds need no network.
+- Upgraded Next to 15.5.29 (15.1.6 had a security advisory); Tailwind pinned to 4.3.5 (4.0.0 broke the PostCSS plugin).
+- Verified in a scratch copy: `tsc --noEmit` clean, `next build` succeeds (12 pages), all 5 routes + sitemap + robots return 200, unknown route 404, contact API rejects bad input and fails closed without Turnstile keys.
+- Honeypot fix: filled honeypot is now silently dropped by the route (was a validation error).
+- Removed lint script/eslint deps (no ESLint config was ever added).
+
 ## Next step (exact)
-1. SEO: `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`, Person JSON-LD in layout.
-2. README (install, env vars, dev, build, deploy to Vercel, Resend/Turnstile/Upstash setup).
-3. `npm install`, `npm run typecheck`, `npm run build`, fix errors; Playwright checks at mobile/tablet/desktop in all 3 themes; Lighthouse; then the single ZIP.
+1. Browser QA with Playwright at 360/768/1440 px in all 3 themes: overflow, nav, contrast, console errors, hero tilt, timeline.
+2. Real email send test needs the owner's Resend/Turnstile keys (cannot be verified here).
+3. Lighthouse pass; fix findings. Then package ONE ZIP excluding node_modules/.next (a broken node_modules folder is stuck in outputs/portfolio; exclude it).
 
 ## Known gaps
 - sitemap/robots/OG images, README, tests.
