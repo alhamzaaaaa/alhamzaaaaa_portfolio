@@ -31,11 +31,17 @@
 - `/value`: problem-first cards from `capabilities`; outcome lines use only resume figures (map `proof` in the page).
 - `/projects`: two feature panels (FlowCRM, FLIPPER) with GitHub/Live links, features, stack. No screenshots yet (none supplied); preview side is typographic.
 
+## Done (stage 5)
+- `/hire-me` + `components/contact-form.tsx` (client zod validation, loading/success/error, honeypot, Turnstile explicit render).
+- `app/api/contact/route.ts`: rate limit -> zod -> honeypot/min-time -> Turnstile (fails closed in production) -> Resend. Logs only the error message, no PII.
+- `lib/contact-schema.ts`, `lib/rate-limit.ts` (Upstash, in-memory fallback), `lib/send-contact.ts`. `.env.example`, `.gitignore`.
+- Untested: nothing has been installed or built yet.
+
 ## Next step (exact)
-1. `/hire-me` page + form component (zod, loading/success/error states, honeypot, Turnstile).
-2. `app/api/contact/route.ts` (server validation, rate limit, Resend). Env vars in README.
-3. SEO: sitemap.ts, robots.ts, OG image, Person JSON-LD. Then README, npm install, typecheck, build, Playwright checks, ZIP.
+1. SEO: `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`, Person JSON-LD in layout.
+2. README (install, env vars, dev, build, deploy to Vercel, Resend/Turnstile/Upstash setup).
+3. `npm install`, `npm run typecheck`, `npm run build`, fix errors; Playwright checks at mobile/tablet/desktop in all 3 themes; Lighthouse; then the single ZIP.
 
 ## Known gaps
-- /hire-me, API route, sitemap/robots/OG images, README, tests.
+- sitemap/robots/OG images, README, tests.
 - Project screenshots not provided; panels will use typographic previews.
