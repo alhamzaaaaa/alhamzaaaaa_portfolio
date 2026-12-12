@@ -55,7 +55,7 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 22px;
-  --ease-out-soft: cubic-bezier(0.22, 1, //0.36, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1,0.36, 1);
 }
 
 html {
