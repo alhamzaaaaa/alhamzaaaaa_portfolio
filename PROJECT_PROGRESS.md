@@ -26,13 +26,16 @@
 - Hire me added to mobile menu.
 - `/know-me`: `components/story-pipeline.tsx` — scroll-drawn accent line (useScroll + spring), numbered nodes fill with accent as reached, milestones reveal once; reduced motion shows everything static. Closing "Where I’m heading" card links to /value.
 
+## Done (stage 4)
+- `components/reveal.tsx` (scroll reveal, reduced-motion safe).
+- `/value`: problem-first cards from `capabilities`; outcome lines use only resume figures (map `proof` in the page).
+- `/projects`: two feature panels (FlowCRM, FLIPPER) with GitHub/Live links, features, stack. No screenshots yet (none supplied); preview side is typographic.
+
 ## Next step (exact)
-1. `/value` page from `capabilities` in lib/content.ts (problem → what I build framing, not a logo wall).
-1. Mobile nav menu (links are hidden below md).
-2. (done) Homepage `app/page.tsx`: hero copy from `profile`, CTAs, lazy `components/hero-portrait.tsx`
-   (portrait cutout from `public/portrait-source.jpeg` + depth map, cursor lerp, touch/reduced-motion fallback).
-3. Then: /value, /projects, /hire-me + /api/contact, SEO files, QA, ZIP.
+1. `/hire-me` page + form component (zod, loading/success/error states, honeypot, Turnstile).
+2. `app/api/contact/route.ts` (server validation, rate limit, Resend). Env vars in README.
+3. SEO: sitemap.ts, robots.ts, OG image, Person JSON-LD. Then README, npm install, typecheck, build, Playwright checks, ZIP.
 
 ## Known gaps
-- Mobile menu, all pages, API route, sitemap/robots/OG images, README, tests.
+- /hire-me, API route, sitemap/robots/OG images, README, tests.
 - Project screenshots not provided; panels will use typographic previews.
