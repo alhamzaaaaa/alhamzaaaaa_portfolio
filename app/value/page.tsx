@@ -28,7 +28,7 @@ export default function Value() {
         {capabilities.map((c, i) => (
           <li key={c.title}>
             <Reveal delay={(i % 2) * 0.08} className="h-full">
-              <article className="group h-full rounded-[22px] border border-line bg-surface p-7 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent">
+              <article className="group h-full rounded-[22px] border border-line bg-surface p-7 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent-fg">
                 <p className="text-sm text-muted">When you need</p>
                 <h2 className="mt-1 text-2xl font-semibold">{c.need}</h2>
                 <p className="mt-5 text-sm text-muted">What I bring: {c.title.toLowerCase()}</p>

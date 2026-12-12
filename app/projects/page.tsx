@@ -17,7 +17,7 @@ export default function Projects() {
       <div className="mt-14 space-y-8">
         {projects.map((p, i) => (
           <Reveal key={p.name}>
-            <article className="grid gap-8 rounded-[22px] border border-line bg-surface p-7 transition-colors hover:border-accent md:grid-cols-[1.2fr_1fr] md:p-10">
+            <article className="grid gap-8 rounded-[22px] border border-line bg-surface p-7 transition-colors hover:border-accent-fg md:grid-cols-[1.2fr_1fr] md:p-10">
               <div>
                 <p className="text-sm text-muted">{"role" in p ? p.role : "Project"}</p>
                 <h2 className="mt-1 text-4xl font-bold">{p.name}</h2>

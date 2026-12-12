@@ -1,14 +1,19 @@
 import { Resend } from "resend";
 import type { ContactInput } from "./contact-schema";
 
-export async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
+export type SpamCheck = "ok" | "not-configured" | "missing-token" | "rejected";
+
+export async function verifyTurnstile(token: string | undefined, ip: string): Promise<SpamCheck> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return process.env.NODE_ENV !== "production"; // fail closed in production
-  if (!token) return false;
+  if (!secret) return process.env.NODE_ENV === "production" ? "not-configured" : "ok"; // fail closed in production
+  if (!token) return "missing-token";
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST", body: new URLSearchParams({ secret, response: token, remoteip: ip }),
   });
-  return Boolean(((await res.json()) as { success?: boolean }).success);
+  const out = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
+  if (out.success) return "ok";
+  console.error("[contact] turnstile rejected:", (out["error-codes"] ?? []).join(","));
+  return "rejected";
 }
 
 export async function sendContactEmail({ name, email, message }: ContactInput) {

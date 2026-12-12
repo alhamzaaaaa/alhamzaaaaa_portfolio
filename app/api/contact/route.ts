@@ -18,7 +18,13 @@ export async function POST(req: Request) {
   // Bots fill the honeypot or submit instantly. Pretend success so they learn nothing.
   if (data.website || Date.now() - data.openedAt < 3000) return NextResponse.json({ ok: true });
 
-  if (!(await verifyTurnstile(data.turnstileToken, ip))) return fail("Spam check failed. Please refresh and try again.", 400);
+  const spam = await verifyTurnstile(data.turnstileToken, ip);
+  if (spam === "not-configured") {
+    console.error("[contact] TURNSTILE_SECRET_KEY is not set in this environment");
+    return fail("The contact form is not fully configured yet. Please email me directly.", 503);
+  }
+  if (spam === "missing-token") return fail("Please wait for the spam check to finish, then send again.", 400);
+  if (spam === "rejected") return fail("The spam check expired or failed. Please try again.", 400);
 
   try {
     await sendContactEmail(data);

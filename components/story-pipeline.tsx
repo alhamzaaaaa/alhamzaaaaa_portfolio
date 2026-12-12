@@ -14,7 +14,7 @@ export function StoryPipeline({ items }: { items: Milestone[] }) {
       {/* The pipeline: a faint track with an accent line drawn by scroll. */}
       <span aria-hidden className="absolute bottom-2 left-[15px] top-2 w-px bg-line sm:left-[23px]" />
       <motion.span aria-hidden style={{ scaleY: reduce ? 1 : progress }}
-        className="absolute bottom-2 left-[15px] top-2 w-px origin-top bg-accent sm:left-[23px]" />
+        className="absolute bottom-2 left-[15px] top-2 w-px origin-top bg-accent-fg sm:left-[23px]" />
       {items.map((m, i) => (
         <motion.li key={m.title + m.period} className="relative"
           initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
