@@ -30,3 +30,6 @@ npm run dev                  # http://localhost:3000
 
 ## Editing content
 All resume content lives in `lib/content.ts`.
+
+## Fonts and licences
+`app/fonts/` holds Montelisa, Megi Sans and Bellaboo (converted to WOFF2). The copies supplied are a **personal-use** release (Montelisa, Bellaboo) and a **limited-character demo** (Megi Sans). Before publishing this site commercially (for client work or paid services), buy the commercial licences from Din Studio (Montelisa), StudioTypo (Megi Sans) and the Bellaboo author, then replace the files in `app/fonts/` with the licensed versions. Megi Sans's demo has a blank full stop, so that one glyph is removed and falls back to Montelisa.

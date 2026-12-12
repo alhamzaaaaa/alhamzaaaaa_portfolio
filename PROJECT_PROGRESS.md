@@ -53,3 +53,31 @@
 ## Known gaps
 - sitemap/robots/OG images, README, tests.
 - Project screenshots not provided; panels will use typographic previews.
+
+
+# REDESIGN (round 2) — source: user's Claude Code prompt + references (Mindly hero, Skale pinned-card path)
+
+## Done
+- Contact bug fixed (see below). Themes replaced by the 3 exact palettes (Oxblood, Parchment, Midnight) with click-origin circular reveal (View Transitions API + clip-path, no library, reduced-motion = instant). Tokens derive from bg/accent/text via color-mix; `--accent-fg` is the readable accent.
+
+## Contact "spam check failed" — diagnosis
+Cause: production fails closed when TURNSTILE_SECRET_KEY is unset, and the widget never renders when NEXT_PUBLIC_TURNSTILE_SITE_KEY was missing at BUILD time (Next inlines NEXT_PUBLIC_* at build), so no token is sent. Tokens are also single-use; they are now reset after each attempt. Server now returns distinct messages and logs the Cloudflare error code.
+
+## Done (round 2, stage 2)
+- Single-page homepage: sections #home #know #value #projects #hire in app/page.tsx; old /know-me /value /projects /hire-me redirect to anchors. "See my projects" removed.
+- components/hero.tsx: portrait centred, 8 authentic brand tiles, parallax listeners attached to the hero element only. Old 3D/portrait component deleted.
+- lib/brand-icons.ts (simple-icons CC0 + Devicon MIT for LinkedIn/AWS; contains gmail, github, linkedin ready for Hire Me).
+- Nav: anchor links, scroll-spy, CSS-only cycling brand logo. Glass buttons (.btn-glass, .btn-glass-primary). Sitemap lists "/" only.
+
+## Done (round 2, stage 3)
+- Fonts integrated via next/font/local (WOFF2 in app/fonts): Montelisa=display, Megi Sans=body, Bellaboo=script ("hello, I am"). `font-synthesis: none` (single-weight fonts). Megi demo's period glyph was a blank box: removed from the file, falls back to Montelisa. Licence note in README (personal-use/demo files).
+
+## Done (round 2, stage 4)
+- Know me 3D journey: components/journey/scene.tsx (R3F, procedural character, zig-zag path, 5 checkpoints with props, outfit per stage, theme-aware via CSS vars + MutationObserver, frameloop="demand") and journey.tsx (sticky scroll section, useScroll progress, Skale-style pinned card, lazy dynamic import, fallback to StoryPipeline when reduced-motion/no WebGL, sr-only full list). Deps added: three 0.170.0, @react-three/fiber 9.0.4.
+- Verified in headless Chromium (software GL): all 5 stages/cards, 2 themes, desktop+mobile, no errors, no overflow. Real-GPU performance and touch not tested.
+
+## Remaining (in order)
+2. (done) homepage/hero/nav.
+6. React Bits TiltedCard for Value + Projects (fetch source from github raw).
+7. Hire Me floating Gmail/LinkedIn/GitHub icons.
+8. QA, lint/typecheck/build, single final ZIP.

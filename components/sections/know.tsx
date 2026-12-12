@@ -1,20 +1,23 @@
 import Link from "next/link";
-import { StoryPipeline } from "@/components/story-pipeline";
+import { Journey } from "@/components/journey/journey";
 import { journey, profile } from "@/lib/content";
 
 export function KnowSection() {
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-6">
-      <h2 className="text-[clamp(2.4rem,6vw,4rem)] font-bold">From coursework to shipped systems</h2>
-      <p className="mt-5 text-lg text-muted">{profile.summary}</p>
-      <StoryPipeline items={journey} />
-      <div className="mt-20 rounded-[22px] border border-line bg-surface p-8">
-        <h2 className="text-2xl font-semibold">Where I’m heading</h2>
-        <p className="mt-3 text-muted">
-          Today I combine full-stack development with AI engineering: LLMs, RAG, agents with LangChain and LangGraph, and MCP, alongside an MCA at Integral University.
-        </p>
-        <Link href="#value" className="mt-6 inline-block btn-glass-primary rounded-full px-5 py-2.5 font-medium text-on-accent transition-transform hover:-translate-y-0.5">See the value I bring</Link>
+    <>
+      <div className="mx-auto max-w-3xl px-5 pb-10 pt-6">
+        <h2 className="text-[clamp(2.4rem,6vw,4rem)]">From coursework to shipped systems</h2>
+        <p className="mt-5 text-lg text-muted">{profile.summary}</p>
+        <p className="mt-3 text-muted">Scroll to walk through the path.</p>
       </div>
-    </article>
+      <Journey items={journey} />
+      <div className="mx-auto max-w-3xl px-5 pb-24 pt-10">
+        <div className="rounded-[22px] border border-line bg-surface p-8">
+          <h3 className="text-2xl">Where I’m heading</h3>
+          <p className="mt-3 text-muted">Today I combine full-stack development with AI engineering: LLMs, RAG, agents with LangChain and LangGraph, and MCP, alongside an MCA at Integral University.</p>
+          <Link href="#value" className="btn-glass-primary mt-6 inline-block rounded-full px-5 py-2.5 font-medium">See the value I bring</Link>
+        </div>
+      </div>
+    </>
   );
 }

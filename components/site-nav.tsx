@@ -23,7 +23,7 @@ export function SiteNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-[max(env(safe-area-inset-top),0.75rem)]">
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center gap-3 rounded-full border border-line px-3 py-2 backdrop-blur-md" style={{ background: "var(--glass)" }}>
-        <Link href="/#home" className="flex items-center gap-2.5 px-2 font-display font-semibold">
+        <Link href="/#home" className="flex items-center gap-2.5 px-2 font-display text-xl">
           <span className="logo-cycle relative block size-6" aria-hidden>
             {CYCLE.map((k, i) => <span key={k} style={{ animationDelay: `${i * 2}s` }}><BrandIcon name={k} size={24} /></span>)}
           </span>

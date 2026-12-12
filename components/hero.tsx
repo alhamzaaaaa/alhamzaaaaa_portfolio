@@ -36,9 +36,10 @@ export function Hero() {
   return (
     <section ref={section} id="home" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pb-6 pt-8 text-center">
       <h1 className="mx-auto max-w-4xl font-bold">
-        <span className="block text-lg font-medium text-muted sm:text-xl">{profile.name}</span>
-        <span className="mt-2 block text-[clamp(2.1rem,5.6vw,4.4rem)]">{profile.roles[0]}</span>
-        <span className="block text-[clamp(2.1rem,5.6vw,4.4rem)] text-accent-fg">&amp; {profile.roles[1]}</span>
+        <span className="block font-script text-3xl font-normal text-accent-fg sm:text-4xl">hello, I am</span>
+        <span className="mt-2 block text-2xl font-medium text-muted sm:text-3xl">{profile.name}</span>
+        <span className="mt-2 block text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.95]">{profile.roles[0]}</span>
+        <span className="block text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.95] text-accent-fg">&amp; {profile.roles[1]}</span>
       </h1>
       <p className="mx-auto mt-5 max-w-xl text-muted">{profile.summary}</p>
       <div className="mt-6 flex justify-center">

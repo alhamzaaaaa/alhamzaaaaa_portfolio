@@ -2,47 +2,212 @@
 
 /* Design tokens. Components read only these variables, never raw hex. */
 /* Three themes. Only bg / accent (your "Primary") / text are set by hand; the rest derives from them. */
-:root, [data-theme="oxblood"] { --bg:#000000; --accent:#6D001A; --text:#FFFFFF; --on-accent:#FFFFFF; --danger:#FF9A9A; color-scheme: dark; }
-[data-theme="parchment"]      { --bg:#F7E5C1; --accent:#B8A85D; --text:#1C393F; --on-accent:#1C393F; --danger:#B42318; color-scheme: light; }
-[data-theme="midnight"]       { --bg:#0E1A24; --accent:#00B4F0; --text:#FFFFFF; --on-accent:#0E1A24; --danger:#FF9A9A; color-scheme: dark; }
+:root,
+[data-theme="oxblood"] {
+  --bg: #000000;
+  --accent: #6D001A;
+  --text: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --danger: #FF9A9A;
+  color-scheme: dark;
+}
+
+[data-theme="parchment"] {
+  --bg: #F7E5C1;
+  --accent: #B8A85D;
+  --text: #1C393F;
+  --on-accent: #1C393F;
+  --danger: #B42318;
+  color-scheme: light;
+}
+
+[data-theme="midnight"] {
+  --bg: #0E1A24;
+  --accent: #00B4F0;
+  --text: #FFFFFF;
+  --on-accent: #0E1A24;
+  --danger: #FF9A9A;
+  color-scheme: dark;
+}
+
 :root {
   --surface: color-mix(in srgb, var(--text) 7%, var(--bg));
   --line: color-mix(in srgb, var(--text) 16%, var(--bg));
   --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
-  --accent-fg: color-mix(in srgb, var(--accent) 45%, var(--text)); /* readable accent for lines, rings, links */
+  --accent-fg: color-mix(in srgb, var(--accent) 45%, var(--text));
+  /* readable accent for lines, rings, links */
   --glass: color-mix(in srgb, var(--bg) 62%, transparent);
 }
 
 @theme inline {
-  --color-bg: var(--bg); --color-surface: var(--surface); --color-line: var(--line);
-  --color-text: var(--text); --color-muted: var(--muted); --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-accent-fg: var(--accent-fg); --color-danger: var(--danger);
-  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
-  --font-sans: var(--font-instrument), "Segoe UI", system-ui, sans-serif;
-  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 22px;
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --font-display: var(--font-montelisa), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-megi), var(--font-montelisa), "Segoe UI", system-ui, sans-serif;
+  --font-script: var(--font-bellaboo), "Segoe Script", cursive;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --ease-out-soft: cubic-bezier(0.22, 1, //0.36, 1);
 }
 
-html { scroll-behavior: smooth; }
-.btn-glass, .btn-glass-primary { backdrop-filter: blur(14px) saturate(1.4); transition: transform .2s var(--ease-out-soft), background-color .2s, box-shadow .2s; }
-.btn-glass { background: color-mix(in srgb, var(--text) 8%, transparent); border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); color: var(--text);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 22%, transparent), 0 10px 30px -14px rgb(0 0 0 / .45); }
-.btn-glass:hover { background: color-mix(in srgb, var(--text) 14%, transparent); transform: translateY(-1px); }
-.btn-glass-primary { background: color-mix(in srgb, var(--accent) 80%, transparent); color: var(--on-accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--text));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 30%, transparent), 0 10px 30px -12px var(--accent); }
-.btn-glass-primary:hover { transform: translateY(-1px); } .btn-glass:active, .btn-glass-primary:active { transform: scale(.98); }
-@keyframes tile-float { from { translate: 0 -5px; } to { translate: 0 6px; } }
-.tile-float { animation: tile-float 5s ease-in-out infinite alternate; }
-@keyframes logo-cycle { 0% { opacity: 0; transform: scale(.6) rotate(-25deg); } 3%, 11% { opacity: 1; transform: none; } 14.3%, 100% { opacity: 0; transform: scale(.6) rotate(25deg); } }
-.logo-cycle > * { position: absolute; inset: 0; opacity: 0; animation: logo-cycle 14s infinite both; }
-@media (prefers-reduced-motion: reduce) { .tile-float { animation: none; } .logo-cycle > * { animation: none; opacity: 0; } .logo-cycle > *:first-child { opacity: 1; } }
-html { background: var(--bg); color: var(--text); scroll-padding-top: 5rem; }
-body { font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
-p { text-wrap: pretty; max-width: 68ch; }
-:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 3px; border-radius: var(--radius-sm); }
-/* Radial theme reveal: the new theme is clipped to a circle that grows from the click point (see theme-switcher.tsx). */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 1; } ::view-transition-new(root) { z-index: 2; }
+html {
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+/* these fonts ship one weight; never fake bold */
+.btn-glass,
+.btn-glass-primary {
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition: transform .2s var(--ease-out-soft), background-color .2s, box-shadow .2s;
+}
+
+.btn-glass {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 22%, transparent), 0 10px 30px -14px rgb(0 0 0 / .45);
+}
+
+.btn-glass:hover {
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+  transform: translateY(-1px);
+}
+
+.btn-glass-primary {
+  background: color-mix(in srgb, var(--accent) 80%, transparent);
+  color: var(--on-accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--text));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 30%, transparent), 0 10px 30px -12px var(--accent);
+}
+
+.btn-glass-primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn-glass:active,
+.btn-glass-primary:active {
+  transform: scale(.98);
+}
+
+@keyframes tile-float {
+  from {
+    translate: 0 -5px;
+  }
+
+  to {
+    translate: 0 6px;
+  }
+}
+
+.tile-float {
+  animation: tile-float 5s ease-in-out infinite alternate;
+}
+
+@keyframes logo-cycle {
+  0% {
+    opacity: 0;
+    transform: scale(.6) rotate(-25deg);
+  }
+
+  3%,
+  11% {
+    opacity: 1;
+    transform: none;
+  }
+
+  14.3%,
+  100% {
+    opacity: 0;
+    transform: scale(.6) rotate(25deg);
+  }
+}
+
+.logo-cycle>* {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: logo-cycle 14s infinite both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .tile-float {
+    animation: none;
+  }
+
+  .logo-cycle>* {
+    animation: none;
+    opacity: 0;
+  }
+
+  .logo-cycle>*:first-child {
+    opacity: 1;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: 68ch;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Radial theme reveal: the new theme is clipped to a circle that grows from the click point (see theme-switcher.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
