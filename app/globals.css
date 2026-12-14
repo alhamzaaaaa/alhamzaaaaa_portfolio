@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Design tokens. Components read only these variables, never raw hex. */
+/* Three themes (Parchment is the default). Only bg / accent (your "Primary") / text are set by hand; the rest derives from them. */
+[data-theme="parchment"]      { --bg:#F7E5C1; --accent:#B8A85D; --text:#1C393F; --on-accent:#1C393F; --danger:#B42318; color-scheme: light; }
+/* Sunlight and Navy. Background #FFE14F, Primary #192853. Your Text #ECF4F7 is only 1.2:1 on yellow, so it is used where it reads (on Primary buttons, --on-accent) and body text uses the Primary navy. */
+[data-theme="sun"]            { --bg:#FFE14F; --accent:#192853; --text:#192853; --on-accent:#ECF4F7; --danger:#9E1A10; --muted-pct:78%; color-scheme: light; }
+/* Sky and Crimson. Background #95BAEB, Primary #930400. Your Text #FFF7E6 is only 1.9:1 on light blue, so it is used on Primary buttons; body text is a darker shade of the Primary (#610300, 6.9:1). */
+[data-theme="sky"]            { --bg:#95BAEB; --accent:#930400; --text:#610300; --on-accent:#FFF7E6; --danger:#6E0B05; --muted-pct:78%; color-scheme: light; }
+:root {
+  --surface: color-mix(in srgb, var(--text) 7%, var(--bg));
+  --line: color-mix(in srgb, var(--text) 16%, var(--bg));
+  --muted: color-mix(in srgb, var(--text) var(--muted-pct, 68%), var(--bg));
+  --accent-fg: color-mix(in srgb, var(--accent) 45%, var(--text)); /* readable accent for lines, rings, links */
+  --glass: color-mix(in srgb, var(--bg) 62%, transparent);
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-line: var(--line);
+  --color-text: var(--text); --color-muted: var(--muted); --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-accent-fg: var(--accent-fg); --color-danger: var(--danger);
+  --font-display: var(--font-display-face), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body-face), system-ui, "Segoe UI", sans-serif;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 22px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; font-synthesis: none; } /* these fonts ship one weight; never fake bold */
+.btn-glass, .btn-glass-primary { backdrop-filter: blur(14px) saturate(1.4); transition: transform .2s var(--ease-out-soft), translate .3s var(--ease-out-soft), scale .3s var(--ease-out-soft), background-color .2s, box-shadow .2s, border-color .2s; }
+.btn-glass { background: color-mix(in srgb, var(--text) 8%, transparent); border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); color: var(--text);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 22%, transparent), 0 10px 30px -14px rgb(0 0 0 / .45); }
+.btn-glass:hover { background: color-mix(in srgb, var(--text) 14%, transparent); transform: translateY(-1px); }
+.btn-glass-primary { background: color-mix(in srgb, var(--accent) 92%, transparent); color: var(--on-accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--text));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 30%, transparent), 0 10px 30px -12px var(--accent); }
+.btn-glass-primary:hover { transform: translateY(-1px); } .btn-glass:active, .btn-glass-primary:active { transform: scale(.98); }
+.chat-msg { transition: opacity .45s var(--ease-out-soft), translate .45s var(--ease-out-soft), scale .45s var(--ease-out-soft), box-shadow .3s, border-color .3s; }
+.chat-msg[data-show="false"] { opacity: 0; translate: 0 14px; scale: .94; }
+@keyframes typing { 0%, 60%, 100% { translate: 0 0; opacity: .4; } 30% { translate: 0 -4px; opacity: 1; } }
+.typing-dot { animation: typing 1s ease-in-out infinite; }
+@keyframes tile-float { from { translate: 0 -5px; } to { translate: 0 6px; } }
+.tile-float { animation: tile-float 5s ease-in-out infinite alternate; }
+@keyframes logo-cycle { 0% { opacity: 0; transform: scale(.6) rotate(-25deg); } 3%, 11% { opacity: 1; transform: none; } 14.3%, 100% { opacity: 0; transform: scale(.6) rotate(25deg); } }
+.logo-cycle > * { position: absolute; inset: 0; opacity: 0; animation: logo-cycle 14s infinite both; }
+@media (prefers-reduced-motion: reduce) { .tile-float { animation: none; } .logo-cycle > * { animation: none; opacity: 0; } .logo-cycle > *:first-child { opacity: 1; } }
+html { background: var(--bg); color: var(--text); scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; max-width: 68ch; }
+:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 3px; border-radius: var(--radius-sm); }
+/* Radial theme reveal: the new theme is clipped to a circle that grows from the click point (see theme-switcher.tsx). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; } ::view-transition-new(root) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

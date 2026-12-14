@@ -1,0 +1,19 @@
+# Ameer Hamza Ansari
+
+> Full Stack Developer and AI Automation Engineer in Lucknow, Uttar Pradesh, India, with 2+ years of experience building MERN and Next.js applications and automating business workflows with n8n, Google Apps Script and LLM integrations.
+
+## Facts
+- Current role: Full Stack Developer and AI Automation Engineer at CloudFort Technologies, Lucknow (since September 2025).
+- Earlier: self-employed full stack and automation work (February 2024 to June 2026); Full Stack Developer Intern at Nasheedio (March to August 2025).
+- Education: Bachelor of Computer Applications, Integral University (2023 to 2026, CGPA 7.7/10); Master of Computer Applications, Integral University (2026 to present).
+- Stack: JavaScript, TypeScript, Python, React.js, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Redis, Docker, AWS, n8n, Google Apps Script, LLMs, RAG, LangChain, LangGraph, MCP.
+
+## Projects
+- [FlowCRM](https://github.com/alhamzaaaaa/FlowCRM---Automated-CRM-System): centralized CRM on Google Apps Script, n8n and Google Workspace covering 5 core business modules.
+- [FLIPPER](https://flipper-frontend.onrender.com): language-based real-time chat application built with the MERN stack; he was project lead.
+
+## Links
+- [Portfolio](https://alhamzaaaaa-portfolio.onrender.com/)
+- [GitHub](https://github.com/alhamzaaaaa)
+- [LinkedIn](https://www.linkedin.com/in/ameer-hamza-ansari-6260912b7)
+- Email: alhamzaaaaaofficial@gmail.com
