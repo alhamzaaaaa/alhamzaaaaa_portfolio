@@ -16,15 +16,14 @@ export function TiltedCard({ children, className, rotateAmplitude = 8, scaleOnHo
   const spring = { damping: 30, stiffness: 100, mass: 2 };
   const rotateX = useSpring(useMotionValue(0), spring), rotateY = useSpring(useMotionValue(0), spring), scale = useSpring(1, spring);
 
-  if (reduce) return <div className={className}>{children}</div>;
-
   const move = (e: React.PointerEvent) => {
+    if (reduce) return; // same markup for everyone (no hydration mismatch); reduced-motion users just get no tilt
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
     rotateX.set(((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -rotateAmplitude);
     rotateY.set(((e.clientX - r.left - r.width / 2) / (r.width / 2)) * rotateAmplitude);
   };
-  const enter = () => scale.set(scaleOnHover);
+  const enter = () => { if (!reduce) scale.set(scaleOnHover); };
   const leave = () => { scale.set(1); rotateX.set(0); rotateY.set(0); };
 
   return (

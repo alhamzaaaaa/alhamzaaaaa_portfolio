@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { BrandIcon } from "./brand-icon";
+import { ResumeButton } from "./resume-button";
 import type { BrandKey } from "@/lib/brand-icons";
 import { profile } from "@/lib/content";
 
@@ -41,8 +42,9 @@ export function Hero() {
         <span className="block text-[clamp(2.8rem,7.5vw,5.75rem)] italic leading-none text-accent-fg">&amp; {profile.roles[1]}</span>
       </h1>
       <p className="mx-auto mt-7 max-w-xl text-muted">{profile.summary}</p>
-      <div className="mt-8 flex justify-center">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a href="#hire" className="btn-glass rounded-full px-6 py-3 font-medium">Get in touch</a>
+        <ResumeButton />
       </div>
       <div className="relative mx-auto mt-12 aspect-[4/3.4] w-full max-w-4xl sm:aspect-[16/10]">
         <div className="absolute bottom-0 left-1/2 aspect-[720/748] w-[56%] max-w-[26rem] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
