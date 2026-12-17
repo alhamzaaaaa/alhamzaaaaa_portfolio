@@ -103,6 +103,10 @@ Cause: production fails closed when TURNSTILE_SECRET_KEY is unset, and the widge
 ## Done (round 2, stage 11)
 - FAQ chat plays as you scroll (components/chat-thread.tsx): each exchange starts when scrolled into view: question pops in, typing dots ~1.1s, then answer + avatar. Text always in the DOM (visually hidden only), noscript fallback shows everything, reduced motion shows all at once. CSS: .chat-msg / .typing-dot in globals.css.
 
+## Done (round 2, stage 12)
+- Resume button beside "Get in touch" (components/resume-button.tsx): real anchor to /Ameer_Hamza_Ansari_Resume.pdf (public/), JS enhances it: idle bobbing arrow, downloading (dropping arrow + progress ring, >=1.4s), done (drawn check + two party poppers + 30-piece confetti, then resets after 4.2s), error falls back to opening the PDF. Reduced motion: no confetti. Verified real PDF download.
+- TiltedCard hydration fix (same markup for reduced-motion users). llms.txt lists the resume.
+
 ## Remaining (in order)
 2. (done) homepage/hero/nav.
 8. QA, lint/typecheck/build, single final ZIP.
