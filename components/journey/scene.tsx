@@ -80,7 +80,7 @@ function Walker({ progress, onStage, c, path }: { progress: MotionValue<number>;
     const next = Math.min(N - 1, Math.floor(s + 0.12));
     if (next !== stageRef.current) { stageRef.current = next; pop.current = 1; setStage(next); onStage(next); }
     pop.current = Math.max(0, pop.current - dt * 3);
-    g.current!.scale.setScalar(1 + Math.sin(pop.current * Math.PI) * 0.14);
+    body.current!.position.y += Math.sin(pop.current * Math.PI) * 0.1; // small hop at a checkpoint; the character never changes size
     const cam3 = camera as THREE.PerspectiveCamera, fov = path.compact ? 44 : 38;
     if (cam3.fov !== fov) { cam3.fov = fov; cam3.updateProjectionMatrix(); }
     const want = path.compact ? new THREE.Vector3(pos.x * 0.5 + 1.2, 4.6, pos.z + 6.2) : new THREE.Vector3(pos.x * 0.5 + 2.5, 6, pos.z + 8.5);
