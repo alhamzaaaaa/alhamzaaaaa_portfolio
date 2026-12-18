@@ -107,6 +107,11 @@ Cause: production fails closed when TURNSTILE_SECRET_KEY is unset, and the widge
 - Resume button beside "Get in touch" (components/resume-button.tsx): real anchor to /Ameer_Hamza_Ansari_Resume.pdf (public/), JS enhances it: idle bobbing arrow, downloading (dropping arrow + progress ring, >=1.4s), done (drawn check + two party poppers + 30-piece confetti, then resets after 4.2s), error falls back to opening the PDF. Reduced motion: no confetti. Verified real PDF download.
 - TiltedCard hydration fix (same markup for reduced-motion users). llms.txt lists the resume.
 
+## Done (round 2, stage 13)
+- Resume "Downloaded" redesigned: two shockwave rings, glass glint sweep, solid check badge with overshoot, wavy per-letter label, three firework bursts (36 spokes + 24 sparks). Reduced motion: none of it.
+- Journey on small screens: the canvas now has a fixed height (clamp(250px,54svh,620px)) so scene and character never resize when the card changes; checkpoint "pop" scale replaced by a tiny hop; card smaller (22rem max, smaller type).
+- Two editorial skeuomorphic themes: "paper" (Letterpress Paper: #ECE3CF/#9B2D20/#2B2118) and "leather" (Leatherbound: #2A1A12/#C8A24A/#F0E3CB) with grain, stitched/ruled edges, raised buttons, debossed inputs, engraved headings (skeuomorphic block at end of globals.css). Theme switcher is now a dropdown (5 themes) keeping the click-origin circular reveal. Parchment line untouched.
+
 ## Remaining (in order)
 2. (done) homepage/hero/nav.
 8. QA, lint/typecheck/build, single final ZIP.
