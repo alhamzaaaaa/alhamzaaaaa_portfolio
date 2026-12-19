@@ -13,18 +13,18 @@ export const profile = {
   },
 } as const;
 
-export type Milestone = { period: string; title: string; org: string; kind: "education" | "work"; points: string[] };
+export type Milestone = { period: string; title: string; org: string; kind: "education" | "work"; tags: string[]; points: string[] };
 
 // Chronological order drives the Know Me pipeline. Each metric appears once (see PROJECT_PROGRESS.md).
 export const journey: Milestone[] = [
-  { period: "2023 – 2026", title: "Bachelor of Computer Applications", org: "Integral University, Lucknow", kind: "education", points: ["Graduated with a CGPA of 7.7/10."] },
-  { period: "Feb 2024 – Jun 2026", title: "Full Stack Developer & AI Automation Engineer", org: "Self-employed", kind: "work",
+  { period: "2023 – 2026", title: "Bachelor of Computer Applications", org: "Integral University, Lucknow", kind: "education", tags: ["CGPA 7.7/10"], points: ["Graduated with a CGPA of 7.7/10."] },
+  { period: "Feb 2024 – Jun 2026", title: "Full Stack Developer & AI Automation Engineer", org: "Self-employed", kind: "work", tags: ["MERN", "n8n", "Google Apps Script", "Google Workspace"],
     points: ["Built responsive MERN applications, improving page load times by approximately 20%.", "Developed reusable components and backend APIs, cutting repetitive development effort by approximately 25%.", "Connected Google Workspace and third-party APIs to simplify data management and business operations."] },
-  { period: "Mar 2025 – Aug 2025", title: "Full Stack Developer Intern", org: "Nasheedio (remote)", kind: "work",
+  { period: "Mar 2025 – Aug 2025", title: "Full Stack Developer Intern", org: "Nasheedio (remote)", kind: "work", tags: ["React.js", "Node.js", "MongoDB"],
     points: ["Developed application features with React.js, Node.js and MongoDB.", "Debugged and tested features, helping improve application stability."] },
-  { period: "Sept 2025 – Present", title: "Full Stack Developer & AI Automation Engineer", org: "CloudFort Technologies, Lucknow", kind: "work",
+  { period: "Sept 2025 – Present", title: "Full Stack Developer & AI Automation Engineer", org: "CloudFort Technologies, Lucknow", kind: "work", tags: ["MERN", "n8n", "Google Apps Script", "AI APIs"],
     points: ["Develops MERN applications and reusable UI components with API integrations.", "Automated business workflows with n8n and Google Apps Script, reducing manual processing by approximately 30%.", "Integrates AI tools and third-party APIs to reduce manual intervention."] },
-  { period: "2026 – Present", title: "Master of Computer Applications", org: "Integral University, Lucknow", kind: "education", points: ["Currently pursuing."] },
+  { period: "2026 – Present", title: "Master of Computer Applications", org: "Integral University, Lucknow", kind: "education", tags: ["Currently pursuing"], points: ["Currently pursuing."] },
 ];
 
 export const capabilities = [

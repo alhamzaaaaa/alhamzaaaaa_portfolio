@@ -3,12 +3,11 @@
 /* Design tokens. Components read only these variables, never raw hex. */
 /* Three themes (Parchment is the default). Only bg / accent (your "Primary") / text are set by hand; the rest derives from them. */
 [data-theme="parchment"]      { --bg:#F7E5C1; --accent:#B8A85D; --text:#1C393F; --on-accent:#1C393F; --danger:#B42318; color-scheme: light; }
-/* Sunlight and Navy. Background #FFE14F, Primary #192853. Your Text #ECF4F7 is only 1.2:1 on yellow, so it is used where it reads (on Primary buttons, --on-accent) and body text uses the Primary navy. */
-[data-theme="sun"]            { --bg:#FFE14F; --accent:#192853; --text:#192853; --on-accent:#ECF4F7; --danger:#9E1A10; --muted-pct:78%; color-scheme: light; }
-/* Sky and Crimson. Background #95BAEB, Primary #930400. Your Text #FFF7E6 is only 1.9:1 on light blue, so it is used on Primary buttons; body text is a darker shade of the Primary (#610300, 6.9:1). */
-[data-theme="sky"]            { --bg:#95BAEB; --accent:#930400; --text:#610300; --on-accent:#FFF7E6; --danger:#6E0B05; --muted-pct:78%; color-scheme: light; }
-/* Editorial skeuomorphism. Letterpress Paper: warm paper, ink, vermilion stamp. Leatherbound: dark leather, parchment text, brass. Texture and depth rules live in the skeuomorphic block below. */
-[data-theme="paper"]          { --bg:#ECE3CF; --accent:#9B2D20; --text:#2B2118; --on-accent:#FBF3E4; --danger:#A3180E; --muted-pct:78%; --hi:rgb(255 255 255 / .8); --lo:rgb(70 45 20 / .3); --stitch:color-mix(in srgb, var(--text) 26%, transparent); color-scheme: light; }
+/* Classic premium themes. Ivory and Racing Green (light), Midnight and Champagne (dark navy), Graphite and Copper (dark charcoal). Leatherbound keeps the skeuomorphic treatment at the end of this file. */
+[data-theme="ivory"]          { --bg:#F4EFE6; --accent:#1F4D3A; --text:#1C1A17; --on-accent:#F4EFE6; --danger:#A3180E; --muted-pct:76%; color-scheme: light; }
+[data-theme="midnight"]       { --bg:#0C1424; --accent:#D4B876; --text:#EEE8DA; --on-accent:#0C1424; --danger:#FF9A8A; --muted-pct:76%; color-scheme: dark; }
+[data-theme="graphite"]       { --bg:#1D2024; --accent:#C8793F; --text:#ECE7DF; --on-accent:#1D2024; --danger:#FF9A8A; --muted-pct:76%; color-scheme: dark; }
+/* Leatherbound: dark leather, parchment text, brass. */
 [data-theme="leather"]        { --bg:#2A1A12; --accent:#C8A24A; --text:#F0E3CB; --on-accent:#2A1A12; --danger:#FF9A8A; --muted-pct:78%; --hi:rgb(255 235 200 / .12); --lo:rgb(0 0 0 / .6); --stitch:color-mix(in srgb, var(--accent) 62%, transparent); color-scheme: dark; }
 :root {
   --surface: color-mix(in srgb, var(--text) 7%, var(--bg));
@@ -92,8 +91,8 @@ p { text-wrap: pretty; max-width: 68ch; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* ---- Editorial skeuomorphism (Letterpress Paper and Leatherbound only) ---- */
-html:is([data-theme="paper"], [data-theme="leather"]) {
+/* ---- Editorial skeuomorphism (Leatherbound only) ---- */
+html[data-theme="leather"] {
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   & body::before { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; background-image: var(--grain); opacity: .09; mix-blend-mode: multiply; }
   & .bg-surface { background-image: linear-gradient(180deg, color-mix(in srgb, var(--text) 4%, transparent), transparent 40%); outline: 1px dashed var(--stitch); outline-offset: -7px;

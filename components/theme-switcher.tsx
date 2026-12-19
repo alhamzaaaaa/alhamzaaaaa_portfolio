@@ -3,15 +3,15 @@ import { useEffect, useRef, useState } from "react";
 
 export const THEMES = [
   { id: "parchment", label: "Parchment" },
-  { id: "sun", label: "Sunlight and Navy" },
-  { id: "sky", label: "Sky and Crimson" },
-  { id: "paper", label: "Letterpress Paper" },
+  { id: "ivory", label: "Ivory and Racing Green" },
+  { id: "midnight", label: "Midnight and Champagne" },
+  { id: "graphite", label: "Graphite and Copper" },
   { id: "leather", label: "Leatherbound" },
 ] as const;
 type ThemeId = (typeof THEMES)[number]["id"];
 
 // Runs before first paint so the saved theme never flashes.
-export const themeInitScript = `try{var t=localStorage.getItem("theme");if(["parchment","sun","sky","paper","leather"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
+export const themeInitScript = `try{var t=localStorage.getItem("theme");if(["parchment","ivory","midnight","graphite","leather"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
 
 function apply(id: ThemeId) {
   document.documentElement.dataset.theme = id;
