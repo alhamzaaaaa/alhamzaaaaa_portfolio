@@ -112,6 +112,12 @@ Cause: production fails closed when TURNSTILE_SECRET_KEY is unset, and the widge
 - Journey on small screens: the canvas now has a fixed height (clamp(250px,54svh,620px)) so scene and character never resize when the card changes; checkpoint "pop" scale replaced by a tiny hop; card smaller (22rem max, smaller type).
 - Two editorial skeuomorphic themes: "paper" (Letterpress Paper: #ECE3CF/#9B2D20/#2B2118) and "leather" (Leatherbound: #2A1A12/#C8A24A/#F0E3CB) with grain, stitched/ruled edges, raised buttons, debossed inputs, engraved headings (skeuomorphic block at end of globals.css). Theme switcher is now a dropdown (5 themes) keeping the click-origin circular reveal. Parchment line untouched.
 
+## Done (round 2, stage 14)
+- Themes now: parchment (user line untouched), ivory (Ivory and Racing Green), midnight (Midnight and Champagne), graphite (Graphite and Copper), leather (Leatherbound, skeuomorphic). Removed sun/sky/paper. Old saved ids fall back to parchment.
+- Journey rebuilt: components/journey/{shared,character,world,scene,journey}.tsx. Rounded character (face, hair, beard, shoes) with per-stage outfits and props, distance-based walk cycle, wave/hop at each checkpoint, tap to wave, pointer camera sway, constant on-screen scale (fov from canvas height). World: stone path, instanced trees, hills, clouds, fireflies, sun, flags, richer checkpoint props that pulse when active. frameloop runs only while on screen.
+- Cards: all stacked in one grid cell so the zone is as tall as the tallest card (no clipping, no jumps, scene never resizes); centred on small screens, alternate sides on lg; compact on phones (tags/progress bar lg+ only); tilt + spring transitions; clickable stage dots (scroll to stage).
+- lib/content.ts: Milestone.tags (resume facts only).
+
 ## Remaining (in order)
 2. (done) homepage/hero/nav.
 8. QA, lint/typecheck/build, single final ZIP.
