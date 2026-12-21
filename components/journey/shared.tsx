@@ -4,10 +4,10 @@ import * as THREE from "three";
 
 export const N = 5;
 
-// Zig-zag path. getPoint(i/(N-1)) lands exactly on checkpoint i. Narrower on small screens so the scene can be framed closer.
+// A straight walk along the right-hand pavement of a city street. Checkpoint i is at z = -9 * i.
+export const STOP_Z = [0, -9, -18, -27, -36];
 export function buildPath(compact: boolean) {
-  const x = compact ? 1.5 : 2.4;
-  const stops = ([[-x, 0, 0], [x, 0, -6], [-x, 0, -12], [x, 0, -18], [-x * 0.5, 0, -24]] as const).map((p) => new THREE.Vector3(...p));
+  const stops = STOP_Z.map((z) => new THREE.Vector3(2.6, 0, z));
   const curve = new THREE.CatmullRomCurve3(stops);
   return { compact, stops, curve, length: curve.getLength() };
 }
@@ -15,11 +15,11 @@ export type Path = ReturnType<typeof buildPath>;
 
 export function readColors() {
   const s = getComputedStyle(document.documentElement), g = (n: string) => new THREE.Color(s.getPropertyValue(n).trim() || "#000");
-  const bg = g("--bg"), text = g("--text"), accent = g("--accent");
+  const bg = g("--bg"), text = g("--text"), accent = g("--accent"), black = new THREE.Color("#000");
   const mix = (a: THREE.Color, b: THREE.Color, t: number) => a.clone().lerp(b, t);
   return {
     bg, text, accent, surface: mix(bg, text, 0.12), ground: mix(bg, text, 0.05), stone: mix(bg, text, 0.22), wall: mix(bg, text, 0.32),
-    leaf: mix(accent, bg, 0.4), leaf2: mix(mix(accent, text, 0.2), bg, 0.55), trunk: mix(text, bg, 0.72), cloud: mix(bg, text, 0.22), sun: mix(accent, bg, 0.1),
+    leaf: mix(accent, bg, 0.4), leaf2: mix(mix(accent, text, 0.2), bg, 0.55), trunk: mix(text, bg, 0.72), cloud: mix(bg, text, 0.22), sun: mix(accent, bg, 0.1), road: mix(bg, black, 0.45), pave: mix(bg, text, 0.28), sky: mix(bg, accent, 0.2),
   };
 }
 export type Colors = ReturnType<typeof readColors>;
