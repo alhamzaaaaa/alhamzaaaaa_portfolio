@@ -118,6 +118,13 @@ Cause: production fails closed when TURNSTILE_SECRET_KEY is unset, and the widge
 - Cards: all stacked in one grid cell so the zone is as tall as the tallest card (no clipping, no jumps, scene never resizes); centred on small screens, alternate sides on lg; compact on phones (tags/progress bar lg+ only); tilt + spring transitions; clickable stage dots (scroll to stage).
 - lib/content.ts: Milestone.tags (resume facts only).
 
+## Done (round 2, stage 15) — city journey
+- Journey is now a walk along a city street (components/journey/*): straight pavement path (STOP_Z 0,-9,-18,-27,-36), one landmark per stage with canvas-drawn signs that use only resume facts (Integral University BCA, Self-employed, Nasheedio, CloudFort Technologies, Integral University MCA), tower blocks with window-grid textures that glow toward evening, road with lane dashes/crosswalks, streetlamps, traffic lights cycling, cars (left-hand traffic, as in India), pedestrians, trees, clouds, sky gradient + 2 parallax skyline layers, sun that lowers; time of day morning->evening tied to scroll (env.dusk).
+- Camera: follows behind while walking, swings across the street to frame the building while he waits at each stop. Constant pixel scale via fov from canvas height.
+- Character redesigned to spec: fair skin, trimmed beard, textured side-swept hair, open-collar shirt + navy blazer + chinos + white sneakers; same look for the whole journey; no turban or traditional attire.
+- Desktop card always sits on the street side so the building stays visible.
+- Verified only in software GL (1-4 fps in sandbox): layouts/camera framing checked at 1440x900; NOT verified on real GPUs or phones. Check performance on a real mid-range phone; if heavy lower counts in world.tsx (cars/peds/backdrop) or dpr in scene.tsx.
+
 ## Remaining (in order)
 2. (done) homepage/hero/nav.
 8. QA, lint/typecheck/build, single final ZIP.
