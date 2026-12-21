@@ -45,10 +45,10 @@ export function Journey({ items }: { items: Milestone[] }) {
         <div className="pointer-events-none relative z-10 order-1 px-3 pb-1 pt-2.5 lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-[5vw] lg:py-0">
           <div className="grid w-full">
             {items.map((m, i) => {
-              const on = i === stage, left = i % 2 === 1;
+              const on = i === stage, left = i % 2 === 1; // tilt alternates; on large screens the card always stays on the street side so the building stays in view
               return (
                 <motion.div key={m.title + m.period} aria-hidden={!on} style={{ gridArea: "1 / 1" }}
-                  className={`mx-auto w-full max-w-[26rem] ${left ? "lg:ml-0 lg:mr-auto" : "lg:ml-auto lg:mr-0"} ${on ? "pointer-events-auto" : "pointer-events-none"}`}
+                  className={`mx-auto w-full max-w-[26rem] lg:ml-0 lg:mr-auto ${on ? "pointer-events-auto" : "pointer-events-none"}`}
                   initial={false} animate={{ opacity: on ? 1 : 0, y: on ? 0 : 22, scale: on ? 1 : 0.96, rotate: on ? (left ? -1.4 : 1.4) : left ? -4 : 4 }}
                   transition={{ type: "spring", stiffness: 210, damping: 24, mass: 0.9 }}>
                   <TiltedCard rotateAmplitude={5} scaleOnHover={1.02} className="relative rounded-[20px] border border-line bg-surface p-1 shadow-2xl lg:rounded-[26px] lg:p-2">
