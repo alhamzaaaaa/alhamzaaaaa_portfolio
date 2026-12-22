@@ -6,7 +6,7 @@ export function KnowSection() {
   return (
     <>
       <div className="mx-auto max-w-3xl px-5 pb-10 pt-6">
-        <h2 className="text-[clamp(2.4rem,6vw,4rem)]">From coursework to shipped systems</h2>
+        <h2 className="text-[clamp(2.4rem,6vw,4rem)]">From ccoursework to shipped systems</h2>
         <p className="mt-5 text-lg text-muted">I started with a BCA in 2023 and have been building ever since: first on my own, then through an internship, and now full time at CloudFort Technologies.</p>
         <p className="mt-3 text-muted">Scroll to walk through the path.</p>
       </div>
