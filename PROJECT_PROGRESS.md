@@ -125,6 +125,10 @@ Cause: production fails closed when TURNSTILE_SECRET_KEY is unset, and the widge
 - Desktop card always sits on the street side so the building stays visible.
 - Verified only in software GL (1-4 fps in sandbox): layouts/camera framing checked at 1440x900; NOT verified on real GPUs or phones. Check performance on a real mid-range phone; if heavy lower counts in world.tsx (cars/peds/backdrop) or dpr in scene.tsx.
 
+## Done (round 2, stage 16) — hero redesign
+- components/hero.tsx rebuilt (server component, CSS rise-in): rounded surface container with soft grain; left: "Building Digital / Experiences That Scale." (line 2 italic + muted), description, Resume (solid, ResumeButton variant="solid", keeps download + celebration) and Let's Connect (outlined), 3 stats; right: public/portrait-bw.webp (1024px B&W cut-out from the supplied photo), floating dark glass "Open to Opportunities" card linking to #hire. components/tech-strip.tsx: React, Next.js, Node.js, MongoDB, PostgreSQL, AWS, n8n (brand marks, grayscale until hover), AI / LLMs (neutral glyph); scrolls horizontally on small screens.
+- The old floating-logo/cursor-parallax hero was replaced by this design. h1 keeps name + role in sr-only text for SEO. Navbar and footer untouched. No reference image was attached to the request; built from the written spec.
+
 ## Remaining (in order)
 2. (done) homepage/hero/nav.
 8. QA, lint/typecheck/build, single final ZIP.
