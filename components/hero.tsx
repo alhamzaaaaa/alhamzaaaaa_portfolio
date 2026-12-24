@@ -1,65 +1,67 @@
-"use client";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { BrandIcon } from "./brand-icon";
 import { ResumeButton } from "./resume-button";
-import type { BrandKey } from "@/lib/brand-icons";
+import { TechStrip } from "./tech-strip";
 import { profile } from "@/lib/content";
 
-// x/y are % of the stage, depth scales the parallax. Left and right clusters keep the portrait clear.
-const TILES: { k: BrandKey; x: number; y: number; depth: number; delay: number }[] = [
-  { k: "react", x: 6, y: 30, depth: 1.1, delay: 0 }, { k: "typescript", x: 17, y: 8, depth: 0.7, delay: 0.8 },
-  { k: "node", x: 9, y: 58, depth: 1.4, delay: 1.6 }, { k: "docker", x: 20, y: 80, depth: 0.9, delay: 0.4 },
-  { k: "nextjs", x: 94, y: 30, depth: 1.2, delay: 1.2 }, { k: "mongodb", x: 83, y: 8, depth: 0.8, delay: 0.2 },
-  { k: "postgres", x: 91, y: 58, depth: 1.5, delay: 2 }, { k: "aws", x: 80, y: 80, depth: 1, delay: 1 },
+// Rise-in is pure CSS (see .hero-rise in globals.css): the text is in the first HTML and never waits for JavaScript.
+const rise = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
+const STATS = [
+  { value: "2+ Years", label: "Professional Experience" },
+  { value: "Full Stack", label: "Development" },
+  { value: "AI + Automation", label: "Specialization" },
 ];
 
 export function Hero() {
-  const section = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = section.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = { x: 0, y: 0 }, c = { x: 0, y: 0 };
-    let raf = 0;
-    const tick = () => {
-      c.x += (t.x - c.x) * 0.08; c.y += (t.y - c.y) * 0.08;
-      el.style.setProperty("--px", c.x.toFixed(3)); el.style.setProperty("--py", c.y.toFixed(3));
-      raf = Math.abs(t.x - c.x) + Math.abs(t.y - c.y) > 0.001 ? requestAnimationFrame(tick) : 0;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const move = (e: PointerEvent) => { const r = el.getBoundingClientRect(); t.x = ((e.clientX - r.left) / r.width) * 2 - 1; t.y = ((e.clientY - r.top) / r.height) * 2 - 1; kick(); };
-    const leave = () => { t.x = 0; t.y = 0; kick(); };
-    // Listeners live on the hero only, so the effect never runs anywhere else on the page.
-    el.addEventListener("pointermove", move, { passive: true }); el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf); };
-  }, []);
-
   return (
-    <section ref={section} id="home" className="relative mx-auto max-w-6xl scroll-mt-24 px-5 pb-6 pt-8 text-center">
-      <h1 className="mx-auto max-w-4xl">
-        <span className="block text-sm tracking-wide text-muted sm:text-base">{profile.name} · Lucknow, India</span>
-        <span className="mt-3 block text-[clamp(2.8rem,7.5vw,5.75rem)] leading-none">{profile.roles[0]}</span>
-        <span className="block text-[clamp(2.8rem,7.5vw,5.75rem)] italic leading-none text-accent-fg">&amp; {profile.roles[1]}</span>
-      </h1>
-      <p className="mx-auto mt-7 max-w-xl text-muted">{profile.summary}</p>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href="#hire" className="btn-glass rounded-full px-6 py-3 font-medium">Get in touch</a>
-        <ResumeButton />
-      </div>
-      <div className="relative mx-auto mt-12 aspect-[4/3.4] w-full max-w-4xl sm:aspect-[16/10]">
-        <div className="absolute bottom-0 left-1/2 aspect-[720/748] w-[56%] max-w-[26rem] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
-          style={{ transform: "translate3d(calc(-50% + var(--px,0) * -6px), calc(var(--py,0) * -4px), 0)" }}>
-          <Image src="/portrait.webp" alt="Portrait of Ameer Hamza Ansari" fill priority sizes="(min-width: 640px) 26rem, 56vw" className="object-contain object-bottom" />
-        </div>
-        {TILES.map((t) => (
-          <div key={t.k} className="absolute" style={{ left: `${t.x}%`, top: `${t.y}%`, transform: `translate3d(calc(-50% + var(--px,0) * ${-t.depth * 22}px), calc(-50% + var(--py,0) * ${-t.depth * 16}px), 0)` }}>
-            <span className="tile-float grid size-11 place-items-center rounded-2xl sm:size-16 btn-glass" style={{ animationDelay: `${t.delay}s` }}>
-              <BrandIcon name={t.k} size={28} label={BRANDS_LABEL[t.k]} className="size-6 sm:size-8" />
-            </span>
+    <section id="home" className="mx-auto max-w-[88rem] scroll-mt-24 px-3 pb-6 pt-2 sm:px-5">
+      <div className="hero-grain relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_30px_80px_-40px_rgb(0_0_0/0.45)] sm:rounded-[2.5rem]">
+        <div className="relative grid lg:grid-cols-[1.08fr_0.92fr]">
+          {/* left: editorial copy */}
+          <div className="relative z-10 flex flex-col justify-center p-6 sm:p-12 lg:p-16 lg:pr-4">
+            <p className="hero-rise text-sm text-muted sm:text-base" style={rise(0)}>{profile.name} · Lucknow, India</p>
+            <h1 className="mt-5">
+              <span className="sr-only">{profile.name}, Full Stack Developer and AI Automation Engineer in Lucknow, India. </span>
+              <span aria-hidden className="hero-rise block text-[clamp(2.4rem,4.9vw,4.9rem)] leading-[0.98] tracking-[-0.025em]" style={rise(80)}>Building Digital</span>
+              <span aria-hidden className="hero-rise block text-[clamp(2.4rem,4.9vw,4.9rem)] italic leading-[0.98] tracking-[-0.025em] text-muted lg:whitespace-nowrap" style={rise(170)}>Experiences That Scale.</span>
+            </h1>
+            <p className="hero-rise mt-7 max-w-md text-[1.0625rem] leading-relaxed text-muted sm:mt-8" style={rise(280)}>
+              I’m a Full Stack Engineer &amp; AI Automation Engineer building scalable web applications and intelligent workflows that solve real-world problems.
+            </p>
+            <div className="hero-rise mt-8 flex flex-wrap items-center gap-3 sm:mt-10" style={rise(380)}>
+              <ResumeButton variant="solid" />
+              <a href="#hire" className="btn-outline inline-flex items-center justify-center rounded-full px-5 py-3 sm:px-6 font-medium">Let’s Connect</a>
+            </div>
+            <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-line pt-6 sm:mt-14 sm:gap-8">
+              {STATS.map((s, i) => (
+                <div key={s.value} className="hero-rise min-w-0" style={rise(480 + i * 90)}>
+                  <dt className="font-display text-[1.15rem] leading-tight sm:text-[1.9rem] lg:text-[2.1rem]">{s.value}</dt>
+                  <dd className="mt-1.5 text-[0.75rem] leading-snug text-muted sm:text-sm">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        ))}
+
+          {/* right: monochrome portrait that fills the column and sits on the container's bottom edge */}
+          <div className="relative min-h-[23rem] sm:min-h-[30rem] lg:min-h-[40rem]">
+            <div aria-hidden className="absolute inset-0 [background:radial-gradient(60%_55%_at_55%_58%,color-mix(in_srgb,var(--text)_13%,transparent),transparent_72%)]" />
+            <div className="hero-portrait absolute -inset-x-[9%] bottom-0 top-0 lg:-inset-x-[7%]">
+              <Image src="/portrait-bw.webp" alt={`Portrait of ${profile.name}`} fill priority sizes="(min-width: 1024px) 42vw, 100vw" className="object-contain object-bottom" />
+            </div>
+            <a href="#hire" className="hero-card group absolute bottom-4 right-4 z-10 flex w-[min(19.5rem,calc(100%-2rem))] items-end justify-between gap-4 rounded-[1.4rem] border border-white/15 bg-[rgb(14_14_16/0.62)] p-4 text-white shadow-[0_18px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-1 sm:bottom-8 sm:right-8 sm:p-5">
+              <span className="min-w-0">
+                <span className="block text-[0.6875rem] tracking-[0.16em] text-white/60">CURRENTLY</span>
+                <span className="mt-1.5 block font-display text-[1.35rem] leading-tight">Open to Opportunities</span>
+                <span className="mt-1.5 block text-[0.8125rem] leading-snug text-white/70">Available for interesting projects, collaborations and engineering opportunities.</span>
+              </span>
+              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-[#0e0e10] transition-transform duration-300 group-hover:rotate-45">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+              </span>
+              <span className="sr-only">Get in touch about opportunities</span>
+            </a>
+          </div>
+        </div>
       </div>
+      <TechStrip />
     </section>
   );
 }
-const BRANDS_LABEL: Partial<Record<BrandKey, string>> = { react: "React", typescript: "TypeScript", node: "Node.js", docker: "Docker", nextjs: "Next.js", mongodb: "MongoDB", postgres: "PostgreSQL", aws: "AWS" };

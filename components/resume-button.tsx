@@ -8,7 +8,7 @@ const COLORS = ["var(--accent)", "var(--accent-fg)", "var(--text)", "#FFC83D", "
 // Three firework bursts above the button: radial spokes plus falling sparks.
 const BURSTS = [{ x: "16%", y: -34, delay: 0, r: 44 }, { x: "84%", y: -30, delay: 160, r: 40 }, { x: "50%", y: -58, delay: 320, r: 58 }];
 
-export function ResumeButton() {
+export function ResumeButton({ variant = "glass" }: { variant?: "glass" | "solid" }) {
   const reduce = useReducedMotion();
   const [state, setState] = useState<State>("idle");
   const btn = useRef<HTMLAnchorElement>(null);
@@ -42,7 +42,7 @@ export function ResumeButton() {
   return (
     <span className="relative inline-flex">
       <a ref={btn} href={FILE} download onClick={run} data-state={state} aria-label={label} aria-busy={state === "loading"}
-        className="resume-btn btn-glass inline-flex min-w-[10.5rem] items-center justify-center gap-2.5 rounded-full px-6 py-3 font-medium">
+        className={`resume-btn ${variant === "solid" ? "btn-solid" : "btn-glass"} inline-flex min-w-[9.25rem] items-center justify-center gap-2.5 rounded-full px-5 py-3 sm:min-w-[10.5rem] sm:px-6 font-medium`}>
         <svg aria-hidden viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="overflow-visible">
           <circle cx="12" cy="12" r="11" className="rs-badge" />
           <circle cx="12" cy="12" r="11" pathLength="100" className="rs-ring" strokeDasharray="100" />
